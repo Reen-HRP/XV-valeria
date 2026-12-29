@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mis XV Años - Valeria</title>
+  <!-- Vista previa para WhatsApp y redes sociales (funciona con GitHub Pages) -->
+  <meta property="og:title" content="Mis XV Años - Valeria" />
+  <meta property="og:description" content="Con el corazón lleno de ilusión y alegría, tengo el honor de invitarte a celebrar mis XV Años. Haz clic para abrir tu invitación." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%2010.11.24%20PM.jpeg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mis XV Años - Valeria" />
+  <meta name="twitter:description" content="Con el corazón lleno de ilusión y alegría, tengo el honor de invitarte a celebrar mis XV Años." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%2010.11.24%20PM.jpeg" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts para estilo victoriano -->
@@ -454,7 +463,7 @@
       <div class="photo-frame rounded-2xl overflow-hidden max-w-md mx-auto bg-[#1b0208]">
         <img
           id="display-hero-photo"
-          src="foto1.jpeg"
+          src="https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%2010.11.24%20PM.jpeg"
           alt="Valeria con su caballo"
           class="w-full h-auto object-cover"
           onerror="this.src='https://placehold.co/800x900/3b0713/f3cf63?text=Valeria+XV+A%C3%B1os';"
@@ -464,7 +473,7 @@
       <!-- Reproductor de música -->
       <div class="pt-2">
         <p class="font-body italic text-base text-[#f5dfb0] mb-3">Presiona Play para reproducir la música</p>
-        <audio id="bg-music" src="golden-brown.mp3" loop preload="metadata"></audio>
+        <audio id="bg-music" src="https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/Golden_Brown_-_Stranglers_(mp3.pm).mp3" loop preload="metadata"></audio>
         <div class="inline-flex items-center gap-4 px-5 py-2.5 rounded-full bg-[#24030b]/90 border border-[#d4af37]/70 shadow-lg">
           <button id="play-pause-btn" type="button" class="w-10 h-10 rounded-full btn-royal flex items-center justify-center text-sm" aria-label="Reproducir o pausar música">
             ▶
@@ -578,7 +587,7 @@
         <p class="font-body italic text-lg text-[#f5dfb0] mb-5">
           Me encantaría contar con tu presencia, por favor confirmar tu asistencia.
         </p>
-        <a id="display-whatsapp-link" href="https://wa.me/573000000000?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Valeria" target="_blank" rel="noopener noreferrer" class="btn-royal inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-royal text-xs sm:text-sm tracking-widest uppercase">
+        <a id="display-whatsapp-link" href="https://wa.me/573123772363?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Valeria" target="_blank" rel="noopener noreferrer" class="btn-royal inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-royal text-xs sm:text-sm tracking-widest uppercase">
           Confirmar por WhatsApp
         </a>
       </div>
@@ -589,7 +598,7 @@
       <div class="photo-frame rounded-2xl overflow-hidden max-w-md mx-auto bg-[#1b0208]">
         <img
           id="display-closing-photo"
-          src="foto2.jpeg"
+          src="https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%205.30.57%20PM.jpeg"
           alt="Valeria y su caballo"
           class="w-full h-auto object-cover"
           onerror="this.src='https://placehold.co/900x600/3b0713/f3cf63?text=Valeria+XV+A%C3%B1os';"
@@ -704,10 +713,10 @@
         address: 'calle 5 #23-88 San Agustin Huila, via al parque arqueologico',
         mapLink: 'https://maps.google.com',
         passes: '3',
-        whatsapp: '573000000000',
-        heroPhoto: 'foto1.jpeg',
-        closingPhoto: 'foto2.jpeg',
-        musicUrl: 'golden-brown.mp3'
+        whatsapp: '573123772363',
+        heroPhoto: 'https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%2010.11.24%20PM.jpeg',
+        closingPhoto: 'https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/WhatsApp%20Image%202026-12-28%20at%205.30.57%20PM.jpeg',
+        musicUrl: 'https://raw.githubusercontent.com/Reen-HRP/XV-valeria/main/Golden_Brown_-_Stranglers_(mp3.pm).mp3'
       };
 
       function loadConfig() {
@@ -761,7 +770,7 @@
 
         const waEl = document.getElementById('display-whatsapp-link');
         if (waEl) {
-          const cleanPhone = (config.whatsapp || '').replace(/\D/g, '') || '573000000000';
+          const cleanPhone = (config.whatsapp || '').replace(/\D/g, '') || '573123772363';
           const text = encodeURIComponent(`Hola, confirmo mi asistencia a los XV Años de ${config.honoree}`);
           waEl.href = `https://wa.me/${cleanPhone}?text=${text}`;
         }
