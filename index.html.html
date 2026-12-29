@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años - Valeria</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts para estilo victoriano -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burgundy-dark: #1d0207;
+      --burgundy-mid: #4a0615;
+      --burgundy-light: #7e1127;
+      --gold-light: #fff0b8;
+      --gold-mid: #d4af37;
+      --gold-dark: #8c6210;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #fceec9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #160106;
+    }
+
+    /* Fondo damasco victoriano borgoña y dorado */
+    .victorian-damask {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(158, 23, 52, 0.45) 0%, transparent 58%),
+        radial-gradient(circle at 15% 35%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.035) 0px, rgba(212, 175, 55, 0.035) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.035) 0px, rgba(212, 175, 55, 0.035) 1px, transparent 1px, transparent 22px),
+        linear-gradient(180deg, #23040a 0%, #3b0713 25%, #26030b 60%, #160106 100%);
+    }
+
+    /* Marco lateral victoriano de doble filete dorado */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 10px;
+      pointer-events: none;
+      z-index: 5;
+      border: 1px solid rgba(226, 185, 78, 0.35);
+      box-shadow:
+        inset 0 0 0 4px rgba(35, 4, 10, 0.45),
+        inset 0 0 0 5px rgba(226, 185, 78, 0.22);
+      border-radius: 18px;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+      display: inline-block;
+      line-height: 1.4;
+      padding: 0.2em 0.55em 0.25em;
+      overflow: visible;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-body {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff5cc 0%, #e6c15a 45%, #b88a1e 85%, #fff0b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .gold-glow {
+      filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.4));
+    }
+
+    /* Marco ornamental para tarjetas */
+    .ornate-frame {
+      position: relative;
+      background: linear-gradient(180deg, rgba(66, 7, 20, 0.88) 0%, rgba(33, 3, 10, 0.92) 100%);
+      border: 1.5px solid rgba(226, 185, 78, 0.65);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 4px rgba(33, 3, 10, 0.6),
+        inset 0 0 0 5px rgba(226, 185, 78, 0.28);
+    }
+
+    .ornate-frame::before,
+    .ornate-frame::after {
+      content: "✦";
+      position: absolute;
+      color: #f3cf63;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .ornate-frame::before {
+      top: 8px;
+      left: 10px;
+    }
+
+    .ornate-frame::after {
+      bottom: 8px;
+      right: 10px;
+    }
+
+    /* Divisor victoriano */
+    .victorian-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0.65rem auto;
+      color: #f3cf63;
+      opacity: 0.95;
+    }
+
+    .victorian-divider::before,
+    .victorian-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, #e2b94e, transparent);
+    }
+
+    /* Medallón de rosa victoriana */
+    .victorian-rose-crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 45% 40%, #9b1634 0%, #4a0615 70%, #240209 100%);
+      border: 1px solid #e2b94e;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Pergamino clásico */
+    .parchment-scroll {
+      background:
+        radial-gradient(circle at 50% 50%, #fff7e0 0%, #f1d9a7 70%, #dcc082 100%);
+      border: 2px solid #b88a1e;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.5),
+        inset 0 0 28px rgba(140, 98, 16, 0.35);
+    }
+
+    /* Botón dorado borgoña */
+    .btn-royal {
+      background: linear-gradient(180deg, #8c1630 0%, #4f0818 100%);
+      border: 1px solid #e6c15a;
+      color: #fff3cf;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 184, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-royal:active {
+      transform: translateY(0);
+    }
+
+    /* Sobre interactivo */
+    .envelope-wrapper {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      position: relative;
+      background: linear-gradient(165deg, #6e0f24 0%, #430613 55%, #2b030c 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-body {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #fff0b8 0%, #d4af37 55%, #8a6010 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-open .wax-seal {
+      transform: scale(0.75);
+      opacity: 0;
+    }
+
+    /* Control de visibilidad de la carta */
+    #main-invitation.locked {
+      display: none;
+    }
+
+    #envelope-screen.hidden-screen {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+
+    /* Partículas doradas */
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: #fff0b8;
+      box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.65);
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+      }
+      50% {
+        opacity: 0.9;
+        transform: translateY(-18px) scale(1.2);
+      }
+    }
+
+    /* Marco para fotos de Valeria */
+    .photo-frame {
+      border: 2px solid #d4af37;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 4px rgba(36, 3, 10, 0.7);
+    }
+  </style>
+</head>
+<body class="victorian-damask selection:bg-[#7e1127] selection:text-[#f8e39b]">
+
+  <!-- CAPA DE BRILLOS DORADOS AMBIENTALES -->
+  <div id="sparkles-container" class="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- BOTÓN DISCRETO DE ADMINISTRADOR -->
+  <button id="open-admin-btn" type="button" class="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-full text-xs font-royal tracking-widest uppercase bg-[#2a040c]/85 border border-[#d4af37]/70 text-[#f5d26a] hover:bg-[#4e0918] transition shadow-lg">
+    Admin
+  </button>
+
+  <!-- ROSAS VICTORIANAS DECORATIVAS EN LAS ESQUINAS -->
+  <div class="pointer-events-none fixed top-0 left-0 z-10 opacity-90" aria-hidden="true">
+    <svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="roseGradTL" cx="45%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#a81d3a"/>
+          <stop offset="55%" stop-color="#61091b"/>
+          <stop offset="100%" stop-color="#2c020b"/>
+        </radialGradient>
+        <linearGradient id="goldLeafTL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff2bd"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#7c560d"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 128V22C12 16 16 12 22 12H128" stroke="url(#goldLeafTL)" stroke-width="1.8" opacity="0.75"/>
+      <path d="M20 112V28C20 23 23 20 28 20H112" stroke="url(#goldLeafTL)" stroke-width="1" opacity="0.5"/>
+      <path d="M40 34C56 16 78 16 86 24C68 34 52 38 40 34Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <path d="M32 48C16 64 16 86 24 94C34 76 38 60 32 48Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <circle cx="38" cy="38" r="22" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1.2"/>
+      <path d="M28 38C28 31 33 26 39 27C45 28 48 34 45 41C42 47 34 49 29 45" stroke="#f5d26a" stroke-width="1.1" opacity="0.75" fill="none"/>
+      <circle cx="38" cy="38" r="4.5" fill="#d95370" opacity="0.85"/>
+      <circle cx="64" cy="24" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+      <circle cx="24" cy="64" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="pointer-events-none fixed top-0 right-0 z-10 opacity-90 scale-x-[-1]" aria-hidden="true">
+    <svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 128V22C12 16 16 12 22 12H128" stroke="url(#goldLeafTL)" stroke-width="1.8" opacity="0.75"/>
+      <path d="M20 112V28C20 23 23 20 28 20H112" stroke="url(#goldLeafTL)" stroke-width="1" opacity="0.5"/>
+      <path d="M40 34C56 16 78 16 86 24C68 34 52 38 40 34Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <path d="M32 48C16 64 16 86 24 94C34 76 38 60 32 48Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <circle cx="38" cy="38" r="22" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1.2"/>
+      <path d="M28 38C28 31 33 26 39 27C45 28 48 34 45 41C42 47 34 49 29 45" stroke="#f5d26a" stroke-width="1.1" opacity="0.75" fill="none"/>
+      <circle cx="38" cy="38" r="4.5" fill="#d95370" opacity="0.85"/>
+      <circle cx="64" cy="24" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+      <circle cx="24" cy="64" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="pointer-events-none fixed bottom-0 left-0 z-10 opacity-90 scale-y-[-1]" aria-hidden="true">
+    <svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 128V22C12 16 16 12 22 12H128" stroke="url(#goldLeafTL)" stroke-width="1.8" opacity="0.75"/>
+      <path d="M40 34C56 16 78 16 86 24C68 34 52 38 40 34Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <circle cx="38" cy="38" r="22" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1.2"/>
+      <circle cx="38" cy="38" r="4.5" fill="#d95370" opacity="0.85"/>
+      <circle cx="64" cy="24" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+      <circle cx="24" cy="64" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="pointer-events-none fixed bottom-0 right-0 z-10 opacity-90 rotate-180" aria-hidden="true">
+    <svg class="w-28 h-28 sm:w-40 sm:h-40" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 128V22C12 16 16 12 22 12H128" stroke="url(#goldLeafTL)" stroke-width="1.8" opacity="0.75"/>
+      <path d="M40 34C56 16 78 16 86 24C68 34 52 38 40 34Z" fill="url(#goldLeafTL)" opacity="0.85"/>
+      <circle cx="38" cy="38" r="22" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1.2"/>
+      <circle cx="38" cy="38" r="4.5" fill="#d95370" opacity="0.85"/>
+      <circle cx="64" cy="24" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+      <circle cx="24" cy="64" r="10" fill="url(#roseGradTL)" stroke="#e2b94e" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PANTALLA INICIAL: SOLO SOBRE INTERACTIVO                              -->
+  <!-- ===================================================================== -->
+  <section id="envelope-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 victorian-damask">
+    <div class="w-full max-w-md text-center">
+      <!-- Corona grande y detallada -->
+      <div class="flex justify-center mb-3">
+        <svg class="w-40 h-24 sm:w-52 sm:h-28 gold-glow" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="crownGold" x1="0" y1="0" x2="240" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff6cc"/>
+              <stop offset="40%" stop-color="#e2b94e"/>
+              <stop offset="75%" stop-color="#9d711b"/>
+              <stop offset="100%" stop-color="#f7da7c"/>
+            </linearGradient>
+            <radialGradient id="rubyGem" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff6b8b"/>
+              <stop offset="50%" stop-color="#a80f2d"/>
+              <stop offset="100%" stop-color="#42020e"/>
+            </radialGradient>
+          </defs>
+          <path d="M24 92L38 42L78 68L120 20L162 68L202 42L216 92H24Z" fill="url(#crownGold)" fill-opacity="0.22" stroke="url(#crownGold)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M26 92H214V104C214 108 210 110 204 110H36C30 110 26 108 26 104V92Z" fill="url(#crownGold)" stroke="#fff3c4" stroke-width="1.2"/>
+          <!-- Filigrana interior -->
+          <path d="M52 88C64 68 88 68 98 88M142 88C152 68 176 68 188 88" stroke="#fff0b8" stroke-width="1.5" opacity="0.75"/>
+          <!-- Rubíes -->
+          <ellipse cx="120" cy="70" rx="10" ry="13" fill="url(#rubyGem)" stroke="#fff0b8" stroke-width="1.5"/>
+          <circle cx="72" cy="78" r="7" fill="url(#rubyGem)" stroke="#fff0b8" stroke-width="1.2"/>
+          <circle cx="168" cy="78" r="7" fill="url(#rubyGem)" stroke="#fff0b8" stroke-width="1.2"/>
+          <!-- Perlas -->
+          <circle cx="120" cy="14" r="6" fill="#fff6d6" stroke="#d4af37" stroke-width="1.5"/>
+          <circle cx="36" cy="36" r="5" fill="#fff6d6" stroke="#d4af37" stroke-width="1.2"/>
+          <circle cx="204" cy="36" r="5" fill="#fff6d6" stroke="#d4af37" stroke-width="1.2"/>
+          <circle cx="78" cy="64" r="4.5" fill="#fff6d6"/>
+          <circle cx="162" cy="64" r="4.5" fill="#fff6d6"/>
+          <circle cx="52" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="86" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="120" cy="101" r="3" fill="#8c0d26"/>
+          <circle cx="154" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="188" cy="101" r="2.5" fill="#5e0819"/>
+        </svg>
+      </div>
+
+      <p class="font-royal text-xs sm:text-sm tracking-[0.28em] uppercase text-[#f3cf63] mb-1">Mis XV Años</p>
+      <div class="victorian-divider text-sm" aria-hidden="true"><span>❧ ✦ ☙</span></div>
+      <h1 class="font-script text-5xl sm:text-6xl gold-text gold-glow leading-tight mb-6" data-honoree>Valeria</h1>
+
+      <!-- Sobre borgoña interactivo con sello dorado "V" -->
+      <div id="envelope-trigger" class="envelope-wrapper mx-auto w-full max-w-sm select-none" role="button" tabindex="0" aria-label="Abrir invitación de Valeria">
+        <div class="envelope-body rounded-2xl aspect-[16/10] w-full overflow-hidden flex items-center justify-center">
+          <!-- Solapa superior -->
+          <div class="envelope-flap absolute inset-x-0 top-0 h-1/2 z-20" style="clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #87142e 0%, #520718 100%); border-bottom: 1px solid #d4af37;"></div>
+          <!-- Líneas internas del sobre -->
+          <div class="absolute inset-0 opacity-30" style="background: linear-gradient(155deg, transparent 48%, rgba(212,175,55,0.6) 49%, transparent 50%), linear-gradient(205deg, transparent 48%, rgba(212,175,55,0.6) 49%, transparent 50%);"></div>
+          <!-- Sello de lacre dorado -->
+          <div class="wax-seal relative z-30 w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center border-2 border-[#fff3c4]">
+            <span class="font-script text-4xl sm:text-5xl text-[#4a0615] leading-none pt-1">V</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 font-body italic text-lg sm:text-xl text-[#f5dfb0] tracking-wide">
+        Haz clic en el sobre para abrir tu invitación
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN (SE REVELA AL ABRIR EL SOBRE)    -->
+  <!-- ===================================================================== -->
+  <main id="main-invitation" class="locked relative z-20 max-w-2xl mx-auto px-4 py-10 sm:py-14 space-y-10">
+
+    <!-- CABECERA PRINCIPAL CON CORONA Y FOTO INICIAL -->
+    <header class="ornate-frame rounded-3xl p-6 sm:p-8 text-center space-y-5">
+      <div class="flex justify-center">
+        <svg class="w-40 h-24 sm:w-52 sm:h-28 gold-glow" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="crownGoldHeader" x1="0" y1="0" x2="240" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff6cc"/>
+              <stop offset="40%" stop-color="#e2b94e"/>
+              <stop offset="75%" stop-color="#9d711b"/>
+              <stop offset="100%" stop-color="#f7da7c"/>
+            </linearGradient>
+            <radialGradient id="rubyGemHeader" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff6b8b"/>
+              <stop offset="50%" stop-color="#a80f2d"/>
+              <stop offset="100%" stop-color="#42020e"/>
+            </radialGradient>
+          </defs>
+          <path d="M24 92L38 42L78 68L120 20L162 68L202 42L216 92H24Z" fill="url(#crownGoldHeader)" fill-opacity="0.22" stroke="url(#crownGoldHeader)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M26 92H214V104C214 108 210 110 204 110H36C30 110 26 108 26 104V92Z" fill="url(#crownGoldHeader)" stroke="#fff3c4" stroke-width="1.2"/>
+          <path d="M52 88C64 68 88 68 98 88M142 88C152 68 176 68 188 88" stroke="#fff0b8" stroke-width="1.5" opacity="0.75"/>
+          <ellipse cx="120" cy="70" rx="10" ry="13" fill="url(#rubyGemHeader)" stroke="#fff0b8" stroke-width="1.5"/>
+          <circle cx="72" cy="78" r="7" fill="url(#rubyGemHeader)" stroke="#fff0b8" stroke-width="1.2"/>
+          <circle cx="168" cy="78" r="7" fill="url(#rubyGemHeader)" stroke="#fff0b8" stroke-width="1.2"/>
+          <circle cx="120" cy="14" r="6" fill="#fff6d6" stroke="#d4af37" stroke-width="1.5"/>
+          <circle cx="36" cy="36" r="5" fill="#fff6d6" stroke="#d4af37" stroke-width="1.2"/>
+          <circle cx="204" cy="36" r="5" fill="#fff6d6" stroke="#d4af37" stroke-width="1.2"/>
+          <circle cx="78" cy="64" r="4.5" fill="#fff6d6"/>
+          <circle cx="162" cy="64" r="4.5" fill="#fff6d6"/>
+          <circle cx="52" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="86" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="120" cy="101" r="3" fill="#8c0d26"/>
+          <circle cx="154" cy="101" r="2.5" fill="#5e0819"/>
+          <circle cx="188" cy="101" r="2.5" fill="#5e0819"/>
+        </svg>
+      </div>
+
+      <div>
+        <p class="font-royal text-xs sm:text-sm tracking-[0.3em] uppercase text-[#f3cf63]">Mis XV Años</p>
+        <h2 class="font-script text-6xl sm:text-7xl gold-text gold-glow leading-tight" data-honoree>Valeria</h2>
+      </div>
+
+      <!-- Foto inicial de Valeria con el caballo -->
+      <div class="photo-frame rounded-2xl overflow-hidden max-w-md mx-auto bg-[#1b0208]">
+        <img
+          id="display-hero-photo"
+          src="foto1.jpeg"
+          alt="Valeria con su caballo"
+          class="w-full h-auto object-cover"
+          onerror="this.src='https://placehold.co/800x900/3b0713/f3cf63?text=Valeria+XV+A%C3%B1os';"
+        />
+      </div>
+
+      <!-- Reproductor de música -->
+      <div class="pt-2">
+        <p class="font-body italic text-base text-[#f5dfb0] mb-3">Presiona Play para reproducir la música</p>
+        <audio id="bg-music" src="golden-brown.mp3" loop preload="metadata"></audio>
+        <div class="inline-flex items-center gap-4 px-5 py-2.5 rounded-full bg-[#24030b]/90 border border-[#d4af37]/70 shadow-lg">
+          <button id="play-pause-btn" type="button" class="w-10 h-10 rounded-full btn-royal flex items-center justify-center text-sm" aria-label="Reproducir o pausar música">
+            ▶
+          </button>
+          <span id="music-status" class="font-royal text-xs tracking-widest uppercase text-[#f5d26a]">
+            Música en pausa
+          </span>
+        </div>
+      </div>
+
+      <!-- Pergamino con mensaje emotivo -->
+      <div class="parchment-scroll rounded-2xl p-6 sm:p-8 text-center relative mt-4">
+        <div class="victorian-rose-crest mx-auto" aria-hidden="true">🌹</div>
+        <div class="victorian-divider text-xs text-[#9d711b]" aria-hidden="true"><span>❧ 🌹 ☙</span></div>
+        <p id="display-parchment-text" class="font-body italic text-lg sm:text-xl leading-relaxed text-[#3b1218]">
+          Hay momentos únicos en la vida que se graban para siempre en el alma. Con el corazón lleno de ilusión y alegría, tengo el honor de invitarte a celebrar mis XV Años.
+        </p>
+      </div>
+    </header>
+
+    <!-- FECHA, MENSAJE Y CUENTA REGRESIVA -->
+    <section class="ornate-frame rounded-3xl p-6 sm:p-8 text-center">
+      <div class="victorian-rose-crest mx-auto" aria-hidden="true">🌹</div>
+      <div class="victorian-divider text-xs" aria-hidden="true"><span>❧ 🌹 ☙</span></div>
+      <p id="display-date-message" class="font-body italic text-lg sm:text-xl text-[#fceec9] max-w-md mx-auto leading-relaxed mb-5">
+        Los momentos más felices y divertidos de la vida, se tornan más lindos cuando compartimos con familiares y amigos, te invito a compartir este momento tan especial para mi...
+      </p>
+
+      <p class="font-script text-4xl sm:text-5xl gold-text mb-3">Mis XV Años</p>
+      <p class="font-royal text-xs tracking-[0.28em] uppercase text-[#f3cf63] mb-3">Reserva este día</p>
+
+      <div class="flex items-center justify-center gap-4 sm:gap-6 mb-6">
+        <div class="border-y border-[#d4af37]/70 py-1.5 px-3 min-w-[85px]">
+          <span id="display-day-name" class="font-body italic text-lg text-[#fff3cf]">Sábado</span>
+        </div>
+        <div class="text-center">
+          <span id="display-day-num" class="font-royal text-5xl sm:text-6xl font-bold gold-text leading-none">16</span>
+          <span id="display-month-year" class="block font-body italic text-lg text-[#f5d26a]">Enero 2027</span>
+        </div>
+        <div class="border-y border-[#d4af37]/70 py-1.5 px-3 min-w-[85px]">
+          <span id="display-time" class="font-body italic text-lg text-[#fff3cf]">7:00 P.M.</span>
+        </div>
+      </div>
+
+      <!-- Cuenta regresiva -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+        <div class="rounded-xl bg-[#24030b]/90 border border-[#d4af37]/60 py-3 px-1">
+          <div id="cd-days" class="font-royal text-2xl sm:text-3xl font-bold text-[#fff3cf]">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-[#f3cf63]">Días</div>
+        </div>
+        <div class="rounded-xl bg-[#24030b]/90 border border-[#d4af37]/60 py-3 px-1">
+          <div id="cd-hours" class="font-royal text-2xl sm:text-3xl font-bold text-[#fff3cf]">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-[#f3cf63]">Horas</div>
+        </div>
+        <div class="rounded-xl bg-[#24030b]/90 border border-[#d4af37]/60 py-3 px-1">
+          <div id="cd-minutes" class="font-royal text-2xl sm:text-3xl font-bold text-[#fff3cf]">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-[#f3cf63]">Min</div>
+        </div>
+        <div class="rounded-xl bg-[#24030b]/90 border border-[#d4af37]/60 py-3 px-1">
+          <div id="cd-seconds" class="font-royal text-2xl sm:text-3xl font-bold text-[#fff3cf]">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-[#f3cf63]">Seg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="ornate-frame rounded-3xl p-6 sm:p-8 text-center">
+      <div class="victorian-rose-crest mx-auto" aria-hidden="true">🌹</div>
+      <p class="font-script text-4xl sm:text-5xl gold-text mb-1">Ubicación</p>
+      <div class="victorian-divider text-xs" aria-hidden="true"><span>❧ ✦ ☙</span></div>
+      <h3 id="display-venue" class="font-royal text-xl sm:text-2xl font-bold text-[#fff3cf] mb-2">
+        HOTEL VALLADOLYD
+      </h3>
+      <p id="display-address" class="font-body text-lg text-[#f5dfb0] mb-5">
+        calle 5 #23-88 San Agustin Huila, via al parque arqueologico
+      </p>
+      <a id="display-map-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-royal inline-flex items-center gap-2 px-7 py-3 rounded-full font-royal text-xs sm:text-sm tracking-widest uppercase">
+        📍 Ver ubicación
+      </a>
+    </section>
+
+    <!-- VESTIMENTA FORMAL -->
+    <section class="ornate-frame rounded-3xl p-6 sm:p-8 text-center">
+      <div class="victorian-rose-crest mx-auto" aria-hidden="true">🌹</div>
+      <p class="font-script text-4xl sm:text-5xl gold-text mb-2">Vestimenta</p>
+      <div class="victorian-divider text-xs" aria-hidden="true"><span>❧ ✦ ☙</span></div>
+      <p class="font-royal text-lg sm:text-xl uppercase tracking-[0.2em] text-[#fff3cf]">
+        Vestimenta formal
+      </p>
+    </section>
+
+    <!-- REGALOS -->
+    <section class="ornate-frame rounded-3xl p-6 sm:p-8 text-center">
+      <div class="victorian-rose-crest mx-auto" aria-hidden="true">🌹</div>
+      <p class="font-script text-4xl sm:text-5xl gold-text mb-3">Regalos</p>
+      <div class="victorian-divider text-xs" aria-hidden="true"><span>❧ 🌹 ☙</span></div>
+      <p class="font-body italic text-lg sm:text-xl text-[#f5dfb0] max-w-md mx-auto leading-relaxed">
+        El mejor regalo será compartir contigo en este día especial. Si deseas tener un detalle conmigo, lo recibiré con mucho gusto.
+      </p>
+    </section>
+
+    <!-- PASE Y CONFIRMACIÓN POR WHATSAPP -->
+    <section class="ornate-frame rounded-3xl p-6 sm:p-8 text-center space-y-6">
+      <div class="inline-block px-8 py-4 rounded-2xl border border-[#d4af37]/70 bg-[#24030b]/85">
+        <p class="font-royal text-xs tracking-[0.25em] uppercase text-[#f3cf63] mb-1">Importante</p>
+        <p class="font-body italic text-2xl text-[#fff3cf]">Hemos reservado <span id="display-passes" class="font-semibold text-[#f5d26a]">3</span> lugares en su honor</p>
+      </div>
+
+      <div>
+        <p class="font-script text-4xl sm:text-5xl gold-text mb-2">Confirmación</p>
+        <p class="font-body italic text-lg text-[#f5dfb0] mb-5">
+          Me encantaría contar con tu presencia, por favor confirmar tu asistencia.
+        </p>
+        <a id="display-whatsapp-link" href="https://wa.me/573000000000?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Valeria" target="_blank" rel="noopener noreferrer" class="btn-royal inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-royal text-xs sm:text-sm tracking-widest uppercase">
+          Confirmar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- CIERRE CON IMAGEN FINAL DE VALERIA -->
+    <footer class="ornate-frame rounded-3xl p-6 sm:p-8 text-center space-y-5">
+      <div class="photo-frame rounded-2xl overflow-hidden max-w-md mx-auto bg-[#1b0208]">
+        <img
+          id="display-closing-photo"
+          src="foto2.jpeg"
+          alt="Valeria y su caballo"
+          class="w-full h-auto object-cover"
+          onerror="this.src='https://placehold.co/900x600/3b0713/f3cf63?text=Valeria+XV+A%C3%B1os';"
+        />
+      </div>
+
+      <p id="display-closing-message" class="font-body italic text-lg sm:text-xl text-[#fceec9] max-w-md mx-auto leading-relaxed">
+        Te invito de forma muy especial a acompañarme en este día tan esperado, lleno de magia, alegría y momentos inolvidables. ¡Te espero, no faltes!
+      </p>
+      <div class="victorian-divider text-sm" aria-hidden="true"><span>❧ 🌹 ☙</span></div>
+    </footer>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE ADMINISTRADOR (CLAVE INICIAL: valeria15)                     -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="ornate-frame rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 text-[#fceec9]">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-royal text-lg tracking-widest uppercase text-[#f5d26a]">Panel de Administrador</h2>
+        <button id="close-admin-btn" type="button" class="text-[#f5d26a] hover:text-white text-xl leading-none px-2">×</button>
+      </div>
+
+      <!-- Acceso con contraseña -->
+      <div id="admin-login-view" class="space-y-4">
+        <p class="text-sm text-[#f5dfb0]">Ingresa la contraseña para editar textos, fotos y música.</p>
+        <input id="admin-password-input" type="password" placeholder="Contraseña" class="w-full px-4 py-2.5 rounded-xl bg-[#1a0207] border border-[#d4af37]/60 text-white focus:outline-none focus:border-[#fff0b8]" />
+        <p id="admin-login-error" class="hidden text-xs text-rose-400">Contraseña incorrecta.</p>
+        <button id="admin-login-submit" type="button" class="btn-royal w-full py-2.5 rounded-xl font-royal text-xs tracking-widest uppercase">
+          Entrar
+        </button>
+      </div>
+
+      <!-- Formulario de edición -->
+      <div id="admin-editor-view" class="hidden space-y-4 text-sm">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Nombre</label>
+          <input id="edit-honoree" type="text" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Mensaje del pergamino</label>
+          <textarea id="edit-parchment" rows="3" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Mensaje de la fecha</label>
+          <textarea id="edit-date-msg" rows="3" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Fecha objetivo (YYYY-MM-DDTHH:MM)</label>
+            <input id="edit-target-date" type="datetime-local" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Pases</label>
+            <input id="edit-passes" type="text" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Lugar</label>
+            <input id="edit-venue" type="text" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Dirección</label>
+            <input id="edit-address" type="text" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Enlace Google Maps</label>
+          <input id="edit-map-link" type="url" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">WhatsApp (solo número con código de país)</label>
+          <input id="edit-whatsapp" type="text" placeholder="573001234567" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Foto inicial (URL o archivo)</label>
+          <input id="edit-hero-url" type="text" placeholder="URL de la foto inicial" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white mb-1" />
+          <input id="edit-hero-file" type="file" accept="image/*" class="text-xs text-[#f5dfb0]" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Foto final (URL o archivo)</label>
+          <input id="edit-closing-url" type="text" placeholder="URL de la foto final" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white mb-1" />
+          <input id="edit-closing-file" type="file" accept="image/*" class="text-xs text-[#f5dfb0]" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#f3cf63] mb-1">Canción (URL MP3 o archivo)</label>
+          <input id="edit-music-url" type="text" placeholder="https://.../cancion.mp3" class="w-full px-3 py-2 rounded-lg bg-[#1a0207] border border-[#d4af37]/50 text-white mb-1" />
+          <input id="edit-music-file" type="file" accept="audio/*" class="text-xs text-[#f5dfb0]" />
+        </div>
+
+        <button id="save-admin-btn" type="button" class="btn-royal w-full py-2.5 rounded-xl font-royal text-xs tracking-widest uppercase">
+          Guardar cambios
+        </button>
+        <p id="admin-save-msg" class="hidden text-center text-xs text-emerald-300">¡Cambios guardados!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'valeria_xv_config_v1';
+      const ADMIN_PASS = 'valeria15';
+
+      const defaultConfig = {
+        honoree: 'Valeria',
+        parchment: 'Hay momentos únicos en la vida que se graban para siempre en el alma. Con el corazón lleno de ilusión y alegría, tengo el honor de invitarte a celebrar mis XV Años.',
+        dateMsg: 'Los momentos más felices y divertidos de la vida, se tornan más lindos cuando compartimos con familiares y amigos, te invito a compartir este momento tan especial para mi...',
+        targetDate: '2027-01-16T19:00',
+        venue: 'HOTEL VALLADOLYD',
+        address: 'calle 5 #23-88 San Agustin Huila, via al parque arqueologico',
+        mapLink: 'https://maps.google.com',
+        passes: '3',
+        whatsapp: '573000000000',
+        heroPhoto: 'foto1.jpeg',
+        closingPhoto: 'foto2.jpeg',
+        musicUrl: 'golden-brown.mp3'
+      };
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultConfig };
+          return { ...defaultConfig, ...JSON.parse(raw) };
+        } catch (e) {
+          return { ...defaultConfig };
+        }
+      }
+
+      let config = loadConfig();
+
+      // Generar brillos dorados de fondo
+      const sparklesContainer = document.getElementById('sparkles-container');
+      if (sparklesContainer) {
+        for (let i = 0; i < 28; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'sparkle';
+          dot.style.left = Math.random() * 100 + '%';
+          dot.style.top = Math.random() * 100 + '%';
+          dot.style.animationDuration = (3 + Math.random() * 4) + 's';
+          dot.style.animationDelay = (Math.random() * 4) + 's';
+          sparklesContainer.appendChild(dot);
+        }
+      }
+
+      // Aplicar configuración en pantalla
+      function applyConfig() {
+        document.querySelectorAll('[data-honoree]').forEach((el) => {
+          el.textContent = config.honoree;
+        });
+        const parchmentEl = document.getElementById('display-parchment-text');
+        if (parchmentEl) parchmentEl.textContent = config.parchment;
+
+        const dateMsgEl = document.getElementById('display-date-message');
+        if (dateMsgEl) dateMsgEl.textContent = config.dateMsg;
+
+        const venueEl = document.getElementById('display-venue');
+        if (venueEl) venueEl.textContent = config.venue;
+
+        const addressEl = document.getElementById('display-address');
+        if (addressEl) addressEl.textContent = config.address;
+
+        const mapLinkEl = document.getElementById('display-map-link');
+        if (mapLinkEl) mapLinkEl.href = config.mapLink || 'https://maps.google.com';
+
+        const passesEl = document.getElementById('display-passes');
+        if (passesEl) passesEl.textContent = config.passes;
+
+        const waEl = document.getElementById('display-whatsapp-link');
+        if (waEl) {
+          const cleanPhone = (config.whatsapp || '').replace(/\D/g, '') || '573000000000';
+          const text = encodeURIComponent(`Hola, confirmo mi asistencia a los XV Años de ${config.honoree}`);
+          waEl.href = `https://wa.me/${cleanPhone}?text=${text}`;
+        }
+
+        const heroImg = document.getElementById('display-hero-photo');
+        if (heroImg && config.heroPhoto) heroImg.src = config.heroPhoto;
+
+        const closingImg = document.getElementById('display-closing-photo');
+        if (closingImg && config.closingPhoto) closingImg.src = config.closingPhoto;
+
+        const audio = document.getElementById('bg-music');
+        if (audio && config.musicUrl) {
+          audio.src = config.musicUrl;
+        }
+
+        // Actualizar fecha visible
+        const d = new Date(config.targetDate);
+        if (!isNaN(d.getTime())) {
+          const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+          const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+          const dayNameEl = document.getElementById('display-day-name');
+          const dayNumEl = document.getElementById('display-day-num');
+          const monthYearEl = document.getElementById('display-month-year');
+          const timeEl = document.getElementById('display-time');
+          if (dayNameEl) dayNameEl.textContent = days[d.getDay()];
+          if (dayNumEl) dayNumEl.textContent = String(d.getDate()).padStart(2, '0');
+          if (monthYearEl) monthYearEl.textContent = `${months[d.getMonth()]} ${d.getFullYear()}`;
+          if (timeEl) {
+            let h = d.getHours();
+            const m = String(d.getMinutes()).padStart(2, '0');
+            const ampm = h >= 12 ? 'P.M.' : 'A.M.';
+            h = h % 12 || 12;
+            timeEl.textContent = `${h}:${m} ${ampm}`;
+          }
+        }
+      }
+
+      applyConfig();
+
+      // Apertura del sobre
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const envelopeScreen = document.getElementById('envelope-screen');
+      const mainInvitation = document.getElementById('main-invitation');
+      const bgMusic = document.getElementById('bg-music');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const musicStatus = document.getElementById('music-status');
+
+      function updateMusicUI(isPlaying) {
+        if (playPauseBtn) playPauseBtn.textContent = isPlaying ? '❚❚' : '▶';
+        if (musicStatus) musicStatus.textContent = isPlaying ? 'Reproduciendo música' : 'Música en pausa';
+      }
+
+      function openEnvelope() {
+        if (!envelopeTrigger || !envelopeScreen || !mainInvitation) return;
+        envelopeTrigger.classList.add('envelope-open');
+        setTimeout(() => {
+          envelopeScreen.classList.add('hidden-screen');
+          mainInvitation.classList.remove('locked');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => {
+            envelopeScreen.style.display = 'none';
+          }, 700);
+        }, 650);
+
+        if (bgMusic && bgMusic.src) {
+          bgMusic.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+        }
+      }
+
+      if (envelopeTrigger) {
+        envelopeTrigger.addEventListener('click', openEnvelope);
+        envelopeTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEnvelope();
+          }
+        });
+      }
+
+      // Control Play/Pause música
+      if (playPauseBtn && bgMusic) {
+        playPauseBtn.addEventListener('click', () => {
+          if (!bgMusic.src) {
+            if (musicStatus) musicStatus.textContent = 'Agrega una canción en Admin';
+            return;
+          }
+          if (bgMusic.paused) {
+            bgMusic.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+          } else {
+            bgMusic.pause();
+            updateMusicUI(false);
+          }
+        });
+      }
+
+      // Cuenta regresiva
+      function updateCountdown() {
+        const target = new Date(config.targetDate).getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-minutes');
+        const sEl = document.getElementById('cd-seconds');
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+        if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Modal Administrador
+      const openAdminBtn = document.getElementById('open-admin-btn');
+      const closeAdminBtn = document.getElementById('close-admin-btn');
+      const adminModal = document.getElementById('admin-modal');
+      const adminLoginView = document.getElementById('admin-login-view');
+      const adminEditorView = document.getElementById('admin-editor-view');
+      const adminPassInput = document.getElementById('admin-password-input');
+      const adminLoginSubmit = document.getElementById('admin-login-submit');
+      const adminLoginError = document.getElementById('admin-login-error');
+      const saveAdminBtn = document.getElementById('save-admin-btn');
+      const adminSaveMsg = document.getElementById('admin-save-msg');
+
+      function fillAdminFields() {
+        document.getElementById('edit-honoree').value = config.honoree;
+        document.getElementById('edit-parchment').value = config.parchment;
+        document.getElementById('edit-date-msg').value = config.dateMsg;
+        document.getElementById('edit-target-date').value = config.targetDate;
+        document.getElementById('edit-passes').value = config.passes;
+        document.getElementById('edit-venue').value = config.venue;
+        document.getElementById('edit-address').value = config.address;
+        document.getElementById('edit-map-link').value = config.mapLink;
+        document.getElementById('edit-whatsapp').value = config.whatsapp;
+        document.getElementById('edit-hero-url').value = config.heroPhoto;
+        document.getElementById('edit-closing-url').value = config.closingPhoto;
+        document.getElementById('edit-music-url').value = config.musicUrl;
+      }
+
+      if (openAdminBtn && adminModal) {
+        openAdminBtn.addEventListener('click', () => {
+          adminModal.classList.remove('hidden');
+          adminModal.classList.add('flex');
+        });
+      }
+
+      if (closeAdminBtn && adminModal) {
+        closeAdminBtn.addEventListener('click', () => {
+          adminModal.classList.add('hidden');
+          adminModal.classList.remove('flex');
+        });
+      }
+
+      if (adminLoginSubmit) {
+        adminLoginSubmit.addEventListener('click', () => {
+          if (adminPassInput && adminPassInput.value === ADMIN_PASS) {
+            adminLoginError.classList.add('hidden');
+            adminLoginView.classList.add('hidden');
+            adminEditorView.classList.remove('hidden');
+            fillAdminFields();
+          } else {
+            adminLoginError.classList.remove('hidden');
+          }
+        });
+      }
+
+      function bindFileToInput(fileInputId, urlInputId) {
+        const fileEl = document.getElementById(fileInputId);
+        const urlEl = document.getElementById(urlInputId);
+        if (!fileEl || !urlEl) return;
+        fileEl.addEventListener('change', () => {
+          const file = fileEl.files && fileEl.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            urlEl.value = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      bindFileToInput('edit-hero-file', 'edit-hero-url');
+      bindFileToInput('edit-closing-file', 'edit-closing-url');
+      bindFileToInput('edit-music-file', 'edit-music-url');
+
+      if (saveAdminBtn) {
+        saveAdminBtn.addEventListener('click', () => {
+          config = {
+            ...config,
+            honoree: document.getElementById('edit-honoree').value.trim() || 'Valeria',
+            parchment: document.getElementById('edit-parchment').value.trim(),
+            dateMsg: document.getElementById('edit-date-msg').value.trim(),
+            targetDate: document.getElementById('edit-target-date').value || config.targetDate,
+            passes: document.getElementById('edit-passes').value.trim() || '3',
+            venue: document.getElementById('edit-venue').value.trim(),
+            address: document.getElementById('edit-address').value.trim(),
+            mapLink: document.getElementById('edit-map-link').value.trim(),
+            whatsapp: document.getElementById('edit-whatsapp').value.trim(),
+            heroPhoto: document.getElementById('edit-hero-url').value.trim() || config.heroPhoto,
+            closingPhoto: document.getElementById('edit-closing-url').value.trim() || config.closingPhoto,
+            musicUrl: document.getElementById('edit-music-url').value.trim()
+          };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          } catch (e) {
+            // Si el archivo local es muy grande para localStorage, se mantiene en memoria
+          }
+          applyConfig();
+          updateCountdown();
+          if (adminSaveMsg) {
+            adminSaveMsg.classList.remove('hidden');
+            setTimeout(() => adminSaveMsg.classList.add('hidden'), 2500);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
